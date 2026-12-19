@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: { default: "ToFun Admin", template: "%s · ToFun Admin" },
   description: "ToFun platformasının idarə paneli",
   robots: { index: false, follow: false },
+  icons: { icon: "https://tofun.app/assets/img/logo-mark-blue.png", apple: "https://tofun.app/assets/img/logo-mark-blue.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

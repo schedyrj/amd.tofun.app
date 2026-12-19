@@ -11,7 +11,7 @@ export default function LoginPage() {
         <aside className="relative hidden overflow-hidden bg-deep-800 p-12 text-white lg:flex lg:flex-col">
           <div className="absolute inset-0 bg-[radial-gradient(700px_400px_at_100%_0%,rgb(129_98_246/0.45),transparent),radial-gradient(500px_300px_at_0%_100%,rgb(129_98_246/0.2),transparent)]" />
           <div className="relative flex items-center gap-2.5">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-white"><LogoMark /></span>
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-white p-1.5"><LogoMark className="size-9" /></span>
             <span className="text-2xl font-extrabold tracking-tight">ToFun<span className="text-mint-400">.</span></span>
           </div>
           <div className="relative mt-auto">

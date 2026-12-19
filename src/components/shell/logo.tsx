@@ -1,25 +1,17 @@
 import Link from "next/link";
-import { useId } from "react";
 import { cn } from "@/lib/cn";
 
-/** The ToFun mark — concentric arcs in the panel's violet. */
-export function LogoMark({ className }: { className?: string }) {
-  // Unique per instance: a hidden copy (desktop rail on a phone) would otherwise
-  // own the gradient and every other copy would draw without it.
-  const id = `tf-g-${useId().replace(/:/g, "")}`;
+/**
+ * ToFun's own mark, served by tofun.app — one file for the site and the
+ * panel, so a new logo there is a new logo here without a release.
+ */
+export const LOGO_BLUE = "https://tofun.app/assets/img/logo-mark-blue.png";
+export const LOGO_WHITE = "https://tofun.app/assets/img/logo-mark-white.png";
+
+export function LogoMark({ className, white }: { className?: string; white?: boolean }) {
   return (
-    <svg viewBox="0 0 40 40" className={cn("size-10", className)} aria-hidden>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#a28bfa" />
-          <stop offset="1" stopColor="#5a3dd6" />
-        </linearGradient>
-      </defs>
-      <path d="M8 22a12 12 0 0 1 24 0" fill="none" stroke={`url(#${id})`} strokeWidth="3.4" strokeLinecap="round" />
-      <path d="M13 23a7 7 0 0 1 14 0v5" fill="none" stroke={`url(#${id})`} strokeWidth="3.4" strokeLinecap="round" />
-      <path d="M20 23v10" fill="none" stroke={`url(#${id})`} strokeWidth="3.4" strokeLinecap="round" />
-      <circle cx="31" cy="31" r="3" fill="#ef4f6b" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={white ? LOGO_WHITE : LOGO_BLUE} alt="ToFun" width={40} height={40} className={cn("size-10 object-contain", className)} />
   );
 }
 
