@@ -1,0 +1,16 @@
+services:
+  admin:
+    build: .
+    image: tofun-admin:latest
+    container_name: tofun-admin
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_BIND:-127.0.0.1}:${ADMIN_PORT:-3107}:3100"
+    environment:
+      TOFUN_API_URL: ${TOFUN_API_URL:-https://b2b-api.tofun.app}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
