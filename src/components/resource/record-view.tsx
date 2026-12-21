@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Pill } from "@/components/ui/pill";
 import { ErrorState, Skeleton } from "@/components/ui/states";
+import { RecordPanel } from "@/components/panels";
 import { ActionDialog } from "./action-dialog";
 import { ResourceCrumbs } from "./breadcrumb";
 import { ConfirmDialog } from "./confirm-dialog";
@@ -95,9 +96,10 @@ function RecordScreen({ meta, row }: { meta: ResourceMeta; row: Row }) {
     router.replace(`${pathname}${sp.toString() ? `?${sp}` : ""}`, { scroll: false });
   };
 
-  const tabs = [{ key: "info", label: "Ümumi məlumat", count: null as number | null | undefined }].concat(
-    meta.relations.map((r) => ({ key: `${r.resource}:${r.foreign_key}`, label: r.label, count: row.__counts?.[`${r.resource}:${r.foreign_key}`] })),
-  );
+  const tabs = [{ key: "info", label: "Ümumi məlumat", count: null as number | null | undefined }]
+    .concat((meta.panels ?? []).map((p) => ({ key: `panel:${p.key}`, label: p.label, count: null })))
+    .concat(meta.relations.map((r) => ({ key: `${r.resource}:${r.foreign_key}`, label: r.label, count: row.__counts?.[`${r.resource}:${r.foreign_key}`] })));
+  const activePanel = tab.startsWith("panel:") ? tab.slice(6) : null;
 
   const activeRelation = meta.relations.find((r) => `${r.resource}:${r.foreign_key}` === tab);
 
@@ -213,7 +215,9 @@ function RecordScreen({ meta, row }: { meta: ResourceMeta; row: Row }) {
         </div>
       ) : null}
 
-      {activeRelation ? (
+      {activePanel ? (
+        <RecordPanel resource={meta.key} panel={activePanel} row={row} />
+      ) : activeRelation ? (
         <RelationTab relation={activeRelation} row={row} parent={meta.key} />
       ) : (
         <div className="grid gap-5 xl:grid-cols-[1fr_360px]">

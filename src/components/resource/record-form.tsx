@@ -85,7 +85,9 @@ function FormScreen({ meta, row }: { meta: ResourceMeta; row: Row | null }) {
       qc.invalidateQueries({ queryKey: ["record", meta.key] });
       qc.invalidateQueries({ queryKey: ["options", meta.key] });
       const back = params.get("return");
-      router.push(back && back.startsWith("/") ? back : `/r/${meta.key}/${res.data.__key}`);
+      // A new record with a screen of its own (a staff member's hours) opens on it.
+      const firstPanel = !editing ? meta.panels?.[0]?.key : undefined;
+      router.push(back && back.startsWith("/") ? back : `/r/${meta.key}/${res.data.__key}${firstPanel ? `?tab=panel:${firstPanel}` : ""}`);
     },
     onError: (e) => {
       if (e instanceof ApiError && Object.keys(e.fieldErrors).length) {

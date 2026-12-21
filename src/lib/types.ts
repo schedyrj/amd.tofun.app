@@ -58,6 +58,8 @@ export interface ResourceMeta {
   list: string[];
   filters: string[];
   relations: RelationTab[];
+  /** Record tabs that are screens of their own (e.g. a staff member's hours). */
+  panels?: { key: string; label: string }[];
   actions: ActionMeta[];
   soft_deletes: boolean;
   date_column: string | null;
