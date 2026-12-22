@@ -308,7 +308,14 @@ export function ResourceTable({
                     >
                       {columns.map((field, i) => (
                         <td key={field.column} className="border-b border-ink-100/70 px-4 py-3.5 align-middle text-ink-800 first:pl-5">
-                          {i === 0 && field.column === meta.primary_key ? (
+                          {i === 0 && field.column === meta.primary_key && field.type === "belongsTo" ? (
+                            // Sətrin açarı başqa qeydin özüdür (məkanın modulu, restoran):
+                            // nömrə ilə yanaşı onun ADI görünsün.
+                            <span className="flex items-center gap-2">
+                              <span className="font-mono text-xs font-semibold text-ink-400">#{String(row[field.column])}</span>
+                              <CellValue field={field} row={row} />
+                            </span>
+                          ) : i === 0 && field.column === meta.primary_key ? (
                             <span className="font-mono text-xs font-semibold text-ink-400">#{String(row[field.column])}</span>
                           ) : (
                             <CellValue field={field} row={row} />
